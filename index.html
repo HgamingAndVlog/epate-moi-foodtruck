@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Épâte-Moi ! - Pizza Artisanale</title>
+    <meta name="description"
+        content="Découvrez Épâte-Moi !, le food truck à pizza artisanale. Nos valeurs : Authenticité, Gourmandise, Simplicité et Impact.">
+
+    <!-- SEO Open Graph -->
+    <meta property="og:title" content="Épâte-Moi ! - Pizza Artisanale">
+    <meta property="og:description" content="Le food truck à pizza artisanale. Authenticité dans chaque part !">
+    <meta property="og:image" content="assets/logo_officiel.jpg">
+    <meta property="og:type" content="website">
+
+    <!-- Favicon -->
+    <link rel="icon" href="assets/logo_officiel_round.png" type="image/png">
+
+    <!-- Préchargement des images lourdes au survol -->
+    <link rel="preload" href="assets/pizza_margherita.png" as="image">
+    <link rel="preload" href="assets/pizza_regina.png" as="image">
+    <link rel="preload" href="assets/pizza_diavola.png" as="image">
+    <link rel="preload" href="assets/pizza_4_fromages.png" as="image">
+
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar" id="top">
+        <div class="logo-wrapper">
+            <img src="assets/logo_officiel.jpg" alt="Logo Épâte-Moi !" class="logo-img">
+        </div>
+        <button id="burger-btn" class="burger-btn" aria-label="Ouvrir le menu">
+            <span class="burger-line"></span>
+            <span class="burger-line"></span>
+            <span class="burger-line"></span>
+        </button>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#le-menu">Le menu</a></li>
+            <li><a href="#notre-histoire">Notre histoire</a></li>
+            <li><a href="#horaires">Horaires</a></li>
+            <li><a href="#avis">Avis</a></li>
+            <li class="nav-mobile-cta"><a href="#contact">🍕 Commander</a></li>
+        </ul>
+        <a href="#contact" class="btn-primary nav-cta">Commander</a>
+    </header>
+
+    <!-- BANDEAU PROCHAINS EMPLACEMENTS -->
+    <div class="location-banner">
+        <span>📍 Nos emplacements :</span>
+        <span class="banner-item">Campus UGA - 621 Av. Centrale, Saint-Martin-d'Hères (38400)</span>
+        <span class="banner-sep">|</span>
+        <span class="banner-item">Téléphérique de Grenoble (Quai Stéphane Jay, 38000 Grenoble)</span>
+        <span class="banner-sep">|</span>
+        <span class="banner-item">35 rue Aristide Bergès, Saint-Martin-d'Hères (38400)</span>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section id="accueil" class="hero">
+        <div class="hero-content">
+            <h1>L'authenticité dans chaque part.</h1>
+            <p>Retrouvez la véritable pizza artisanale préparée avec passion.</p>
+            <a href="#le-menu" class="btn-primary btn-large">Découvrir le menu</a>
+        </div>
+    </section>
+
+    <!-- MENU SECTION -->
+    <section id="le-menu" class="section">
+        <h2 class="section-title">Notre menu gourmand</h2>
+
+        <!-- FILTRES & RECHERCHE -->
+        <div class="menu-filters">
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">Tout</button>
+                <button class="filter-btn" data-filter="formules">Formules</button>
+                <button class="filter-btn" data-filter="salees">Pizzas salées</button>
+                <button class="filter-btn" data-filter="sucrees">Pizzas sucrées</button>
+                <button class="filter-btn" data-filter="desserts">Desserts</button>
+                <button class="filter-btn" data-filter="boissons">Boissons</button>
+            </div>
+            <div class="search-bar">
+                <input type="search" id="menu-search" placeholder="🔍 Rechercher une pizza, un ingrédient...">
+            </div>
+        </div>
+        <p id="menu-no-results" class="menu-no-results" style="display:none;">Aucun résultat ne correspond à votre recherche 😕</p>
+
+        <!-- FORMULES -->
+        <h3 class="menu-category" data-category="formules">Nos formules</h3>
+        <div class="menu-grid" data-category="formules">
+            <div class="pizza-card" data-category="formules"
+                style="--hover-bg: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), url('assets/formule_etudiante.png');">
+                <span class="badge badge-student">🎓 Idéal étudiants</span>
+                <h3>Formule étudiante</h3>
+                <p class="ingredients">1 Pizza au choix (hors suppléments) + 1 Boisson 33cl.</p>
+                <div class="price">11,00 €</div>
+                <div class="card-action" data-name="Formule étudiante" data-price="11.00" data-image="assets/formule_etudiante.png"></div>
+            </div>
+            <div class="pizza-card" data-category="formules"
+                style="--hover-bg: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), url('assets/menu_classique.png');">
+                <span class="badge badge-popular">⭐ Coup de cœur</span>
+                <h3>Menu classique</h3>
+                <p class="ingredients">1 Pizza au choix + 1 Boisson 33cl + 1 Dessert.</p>
+                <div class="price">15,00 €</div>
+                <div class="card-action" data-name="Menu classique" data-price="15.00" data-image="assets/menu_classique.png"></div>
+            </div>
+        </div>
+
+        <!-- PIZZAS SALÉES : SAUCE TOMATE -->
+        <h3 class="menu-category" style="color: var(--primary-red);" data-category="salees">Pizzas salées</h3>
+        <p class="menu-subcategory-label">🍅 Sauce tomate</p>
+        <div class="menu-grid" data-category="salees">
+            <div class="pizza-card" data-category="salees"
+                style="--hover-bg: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), url('assets/pizza_margherita.png');">
+                <h3>Margherita</h3>
+                <p class="ingredients">Sauce tomate artisanale, fior di latte, basilic frais, huile d'olive vierge
+                    extra.</p>
+                <div class="price">10,00 €</div>
+                <div class="card-action" data-name="Margherita" data-price="10.00" data-image="assets/pizza_margherita.png"></div>
+            </div>
+            <div class="pizza-card" data-category="salees"
+                style="--hover-bg: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), url('assets/pizza_regina.png');">
+                <span class="badge badge-hot">🔥 Le plus populaire</span>
+                <h3>Regina</h3>
+                <p class="ingredients">Sauce tomate, fior di latte, jambon blanc aux herbes, champignons de Paris frais.
+                </p>
+                <div class="price">12,50 €</div>
+                <div class="card-action" data-name="Regina" data-price="12.50" data-image="assets/pizza_regina.png"></div>
+            </div>
+            <div class="pizza-card" data-category="salees"
+                style="--hover-bg: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), url('assets/pizza_diavola.png');">
+                <h3>Diavola</h3>
+                <p class="ingredients">Sauce tomate, fior di latte, spianata piccante, oignons rouges confits.</p>
+                <div class="price">13,50 €</div>
+                <div class="card-action" data-name="Diavola" data-price="13.50" data-image="assets/pizza_diavola.png"></div>
+            </div>
+            <div class="pizza-card" data-category="salees"
+                style="--hover-bg: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), url('assets/pizza_orientale.png');">
+                <h3>L'Orientale</h3>
+                <p class="ingredients">Sauce tomate, fior di latte, merguez épicée, oignons fondants, olives noires.</p>
+                <div class="price">13,00 €</div>
+                <div class="card-action" data-name="L'Orientale" data-price="13.00" data-image="assets/pizza_orientale.png"></div>
+            </div>
+            <div class="pizza-card" data-category="salees"
+                style="--hover-bg: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), url('assets/pizza_vegetarienne.png');">
+                <h3>La Végétarienne</h3>
+                <p class="ingredients">Sauce tomate, fior di latte, champignons, oignons, tomates cerises fraîches, olives, basilic.</p>
+                <div class="price">12,50 €</div>
+                <div class="card-action" data-name="La Végétarienne" data-price="12.50" data-image="assets/pizza_vegetarienne.png"></div>
+            </div>
+            <div class="pizza-card" data-category="salees"
+                style="--hover-bg: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), url('assets/pizza_carnivore.png');">
+                <span class="badge badge-popular">⭐ Grosse faim</span>
+                <h3>La Carnivore</h3>
+                <p class="ingredients">Sauce tomate, fior di latte, bœuf haché, merguez en rondelles, oignons.</p>
+                <div class="price">14,00 €</div>
+                <div class="card-action" data-name="La Carnivore" data-price="14.00" data-image="assets/pizza_carnivore.png"></div>
+            </div>
+            <div class="pizza-card" data-category="salees"
+                style="--hover-bg: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), url('assets/pizza_calzone.png');">
+                <h3>La Calzone</h3>
+                <p class="ingredients">Chausson farci sauce tomate, fior di latte, jambon blanc aux herbes, champignons.</p>
+                <div class="price">13,50 €</div>
+                <div class="card-action" data-name="La Calzone" data-price="13.50" data-image="assets/pizza_calzone.png"></div>
+            </div>
+        </div>
+
+        <!-- PIZZAS SALÉES : CRÈME FRAÎCHE -->
+        <p class="menu-subcategory-label">🥛 Crème fraîche</p>
+        <div class="menu-grid" data-category="salees">
+            <div class="pizza-card" data-category="salees"
+                style="--hover-bg: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), url('assets/pizza_4_fromages.png');">
+                <span class="badge badge-popular">⭐ Coup de cœur</span>
+                <h3>Quatre fromages</h3>
+                <p class="ingredients">Crème fraîche, fior di latte, gorgonzola, chèvre affiné, parmigiano reggiano.</p>
+                <div class="price">14,00 €</div>
+                <div class="card-action" data-name="Quatre fromages" data-price="14.00" data-image="assets/pizza_4_fromages.png"></div>
+            </div>
+            <div class="pizza-card" data-category="salees"
+                style="--hover-bg: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), url('assets/pizza_blanche.png');">
+                <h3>La Blanche</h3>
+                <p class="ingredients">Crème fraîche, fior di latte, poulet rôti, champignons de Paris frais, oignons rouges.</p>
+                <div class="price">13,00 €</div>
+                <div class="card-action" data-name="La Blanche" data-price="13.00" data-image="assets/pizza_blanche.png"></div>
+            </div>
+        </div>
+
+        <!-- PIZZAS SUCRÉES -->
+        <h3 class="menu-category" style="color: var(--primary-red);" data-category="sucrees">Pizzas sucrées</h3>
+        <div class="menu-grid" data-category="sucrees">
+            <div class="pizza-card" data-category="sucrees"
+                style="--hover-bg: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), url('assets/pizza_choco_noisette.png');">
+                <span class="badge badge-hot">🔥 Le plus populaire</span>
+                <h3>Chocolat</h3>
+                <p class="ingredients">Pâte à pizza cuite au feu de bois, pâte à tartiner artisanale, éclats de
+                    noisettes torréfiées.</p>
+                <div class="price">8,00 €</div>
+                <div class="card-action" data-name="Chocolat" data-price="8.00" data-image="assets/pizza_choco_noisette.png"></div>
+            </div>
+        </div>
+
+        <!-- DESSERTS -->
+        <h3 class="menu-category" data-category="desserts">Desserts</h3>
+        <div class="menu-grid" data-category="desserts">
+            <div class="pizza-card" data-category="desserts"
+                style="--hover-bg: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), url('assets/dessert_tiramisu.png');">
+                <span class="badge badge-popular">⭐ Coup de cœur</span>
+                <h3>Tiramisu maison</h3>
+                <p class="ingredients">La véritable recette traditionnelle italienne au café et mascarpone.</p>
+                <div class="price">4,50 €</div>
+                <div class="card-action" data-name="Tiramisu maison" data-price="4.50" data-image="assets/dessert_tiramisu.png"></div>
+            </div>
+            <div class="pizza-card" data-category="desserts"
+                style="--hover-bg: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), url('assets/dessert_panna_cotta.png');">
+                <h3>Panna cotta</h3>
+                <p class="ingredients">Coulis de fruits rouges ou éclats de caramel au beurre salé.</p>
+                <div class="price">4,00 €</div>
+                <div class="card-action" data-name="Panna cotta" data-price="4.00" data-image="assets/dessert_panna_cotta.png"></div>
+            </div>
+        </div>
+
+        <!-- BOISSONS -->
+        <h3 class="menu-category" data-category="boissons">Boissons</h3>
+        <div class="menu-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));" data-category="boissons">
+            <div class="pizza-card" data-category="boissons"
+                style="--hover-bg: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), url('assets/sodas.png');">
+                <h3>Sodas (33cl)</h3>
+                <p class="ingredients">Coca-Cola, Ice Tea, Orangina, etc.</p>
+                <div class="price">2,50 €</div>
+                <div class="card-action" data-name="Sodas (33cl)" data-price="2.50" data-image="assets/sodas.png"></div>
+            </div>
+            <div class="pizza-card" data-category="boissons"
+                style="--hover-bg: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), url('assets/eau.png');">
+                <h3>Eau (50cl)</h3>
+                <p class="ingredients">Plate ou Gazeuse.</p>
+                <div class="price">1,50 €</div>
+                <div class="card-action" data-name="Eau (50cl)" data-price="1.50" data-image="assets/eau.png"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SAVOIR-FAIRE SECTION avec compteurs -->
+    <section id="savoir-faire" class="artisan">
+        <div class="artisan-container">
+            <div class="artisan-text">
+                <h2>Notre savoir-faire</h2>
+                <p>
+                    Chez <strong>Épâte-Moi !</strong>, nous croyons à la simplicité de l'excellence.
+                    Notre pâte est préparée chaque jour avec des farines sélectionnées et fermente avec patience pour
+                    vous garantir
+                    un croustillant et une légèreté incomparables. Cuite de manière traditionnelle, chaque pizza est le
+                    reflet
+                    de notre passion et de nos valeurs : authenticité et gourmandise.
+                </p>
+                <!-- COMPTEURS ANIMÉS -->
+                <div class="counters-grid">
+                    <div class="counter-item">
+                        <span class="counter-number" data-target="500">0</span><span class="counter-suffix">+</span>
+                        <p>Pizzas servies</p>
+                    </div>
+                    <div class="counter-item">
+                        <span class="counter-number" data-target="100">0</span><span class="counter-suffix">%</span>
+                        <p>Ingrédients frais</p>
+                    </div>
+                    <div class="counter-item">
+                        <span class="counter-number" data-target="3">0</span><span class="counter-suffix">ans</span>
+                        <p>D'expérience</p>
+                    </div>
+                </div>
+            </div>
+            <div class="artisan-image">
+                <img src="assets/food_truck.png" alt="Le food truck Épâte-Moi !">
+            </div>
+        </div>
+    </section>
+
+    <!-- NOTRE HISTOIRE SECTION -->
+    <section id="notre-histoire" class="section histoire">
+        <h2 class="section-title">Notre histoire</h2>
+        <div class="histoire-container">
+            <div class="histoire-image">
+                <img src="assets/histoire_photo.png" alt="L'équipe Épâte-Moi !">
+            </div>
+            <div class="histoire-text">
+                <h3>Nés d'une passion, guidés par le goût.</h3>
+                <p>
+                    Tout a commencé dans notre cuisine familiale, entre les arômes de basilic frais et de pâte levée.
+                    Passionnés par la vraie pizza napolitaine — celle qu'on prépare patiemment, avec les mains — nous
+                    avons décidé
+                    de quitter nos bureaux pour aller à la rencontre de nos voisins.
+                </p>
+                <p style="margin-top: 15px;">
+                    Aujourd'hui, <strong>Épâte-Moi !</strong> c'est bien plus qu'un food truck. C'est un moment de
+                    partage,
+                    une odeur qui donne l'eau à la bouche, et une pizza qui vous surprend à chaque bouchée. Parce que
+                    pour nous,
+                    chaque client mérite qu'on mette tout notre cœur dans son assiette.
+                </p>
+                <div class="histoire-signature">— L'équipe Épâte-Moi ! 🍕</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERIE PHOTO -->
+    <section class="section galerie-section">
+        <h2 class="section-title">La galerie</h2>
+        <div class="galerie-grid">
+            <div class="galerie-item">
+                <img src="assets/gallery_marche.png" alt="Le food truck au marché" loading="lazy">
+                <div class="galerie-overlay">Le food truck au marché</div>
+            </div>
+            <div class="galerie-item">
+                <img src="assets/gallery_cuisine.png" alt="La préparation artisanale" loading="lazy">
+                <div class="galerie-overlay">L'art de la pizza</div>
+            </div>
+            <div class="galerie-item">
+                <img src="assets/food_truck.png" alt="Notre food truck" loading="lazy">
+                <div class="galerie-overlay">Notre camion</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOCATION / SCHEDULE SECTION -->
+    <section id="horaires" class="section location">
+        <h2 class="section-title">Où nous trouver ?</h2>
+        <p class="schedule-hours-global">🕐 Horaires : 11h30 - 14h et 17h30 - 23h</p>
+        <div class="schedule-grid">
+            <div class="schedule-card active" data-address="621 Av. Centrale, 38400 Saint-Martin-d'Hères" tabindex="0" role="button">
+                <h3>🎓 Campus UGA</h3>
+                <p>621 Av. Centrale, Saint-Martin-d'Hères (38400)</p>
+            </div>
+            <div class="schedule-card" data-address="Téléphérique de Grenoble, Quai Stéphane Jay, 38000 Grenoble" tabindex="0" role="button">
+                <h3>🚡 Téléphérique de Grenoble</h3>
+                <p>Quai Stéphane Jay, 38000 Grenoble</p>
+            </div>
+            <div class="schedule-card" data-address="35 rue Aristide Bergès, Saint-Martin-d'Hères, 38400" tabindex="0" role="button">
+                <h3>📍 Rue Aristide Bergès</h3>
+                <p>35 rue Aristide Bergès, Saint-Martin-d'Hères (38400)</p>
+            </div>
+        </div>
+
+        <!-- CARTE INTERACTIVE -->
+        <div class="map-container">
+            <iframe id="map-frame"
+                src="https://www.google.com/maps?q=621+Av.+Centrale,+38400+Saint-Martin-d%27H%C3%A8res&output=embed"
+                width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
+            </iframe>
+        </div>
+    </section>
+
+    <!-- AVIS CLIENTS -->
+    <section id="avis" class="section avis-section">
+        <h2 class="section-title">Ce que disent nos clients</h2>
+        <div class="avis-actions" style="text-align: center; margin-bottom: 30px;">
+            <button id="btn-leave-review" class="btn-primary">Laisser un avis</button>
+        </div>
+        <div id="review-form-container" class="review-form-container" style="display: none;">
+            <form id="review-form" class="order-form">
+                <div class="form-group">
+                    <label for="review-name">Votre nom *</label>
+                    <input type="text" id="review-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="review-stars">Note *</label>
+                    <select id="review-stars" required style="width:100%; padding:15px; border:2px solid var(--black); border-radius:8px; font-size:1.1rem; font-family:var(--font-text);">
+                        <option value="5">★★★★★</option>
+                        <option value="4">★★★★☆</option>
+                        <option value="3">★★★☆☆</option>
+                        <option value="2">★★☆☆☆</option>
+                        <option value="1">★☆☆☆☆</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="review-comment">Votre avis *</label>
+                    <textarea id="review-comment" rows="3" required></textarea>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%;">Envoyer l'avis</button>
+            </form>
+        </div>
+        <div class="avis-grid" id="avis-grid">
+            <div class="avis-card">
+                <div class="stars">★★★★★</div>
+                <p>"La meilleure pizza que j'ai mangée depuis mon voyage à Naples ! La pâte est incroyable."</p>
+                <div class="avis-author">— Sophie M., étudiante</div>
+            </div>
+            <div class="avis-card">
+                <div class="stars">★★★★★</div>
+                <p>"On vient tous les vendredis soir. La Diavola est une tuerie, et le service est toujours au top !"
+                </p>
+                <div class="avis-author">— Thomas L., habitué</div>
+            </div>
+            <div class="avis-card">
+                <div class="stars">★★★★★</div>
+                <p>"Une découverte au marché local... Maintenant je ne peux plus m'en passer. La formule étudiante est
+                    parfaite !"</p>
+                <div class="avis-author">— Lucas D., étudiant</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER / CONTACT SECTION -->
+    <footer id="contact">
+        <h2>Passez commande</h2>
+        <p style="font-size: 1.5rem; margin: 10px 0;">Appelez-nous au <strong style="font-size: 2rem;">📞 06 12 34 56
+                78</strong></p>
+        <p style="margin-bottom: 30px;">Ou utilisez notre panier en ligne pour finaliser votre commande !</p>
+
+        <div class="b2b-block">
+            <p><strong>Vous êtes une entreprise ou une association ?</strong></p>
+            <p>Contactez-nous pour obtenir un devis sur demande pour vos commandes groupées et événements.</p>
+            <a href="mailto:contact@epate-moi.fr" class="btn-primary">Demander un devis</a>
+        </div>
+
+        <p style="margin-top: 40px; font-size: 0.9rem;">&copy; 2026 Épâte-Moi ! Food Truck - Tous droits réservés.</p>
+    </footer>
+
+    <!-- BOUTON APPEL DIRECT MOBILE -->
+    <a href="tel:0612345678" class="btn-call-mobile" id="btn-call-mobile" aria-label="Appeler directement">
+        📞
+    </a>
+
+    <!-- FLOATING CART BUTTON -->
+    <button id="floating-cart" class="floating-cart">
+        🛒 <span id="cart-count">0</span>
+    </button>
+
+    <!-- CART MODAL OVERLAY -->
+    <div id="cart-overlay" class="cart-overlay">
+        <div class="cart-modal">
+            <div class="cart-header">
+                <h2 id="cart-title">Votre panier 🛒</h2>
+                <button id="close-cart" class="btn-close">&times;</button>
+            </div>
+
+            <!-- VUE 1 : Liste des produits -->
+            <div id="cart-view-items">
+                <div id="cart-items" class="cart-items"></div>
+                <div class="cart-footer">
+                    <div class="cart-total">Total : <span id="cart-total-price">0.00</span> €</div>
+                    <button class="btn-validate-order" id="btn-go-checkout" onclick="showCheckoutForm()">
+                        Valider la commande →
+                    </button>
+                </div>
+            </div>
+
+            <!-- VUE 2 : Formulaire de commande -->
+            <div id="cart-view-checkout" class="cart-view-checkout" style="display:none;">
+                <div class="checkout-form-container">
+                    <button class="btn-back-to-cart" onclick="showCartView()">← Retour au panier</button>
+
+                    <div class="checkout-recap">
+                        <span id="checkout-recap-count"></span> · <span id="checkout-recap-total"></span>
+                    </div>
+
+                    <form id="checkout-form" class="checkout-form" onsubmit="return false;">
+                        <h3 class="checkout-section-title">👤 Vos informations</h3>
+                        <div class="checkout-row">
+                            <div class="checkout-field">
+                                <label for="checkout-lastname">Nom *</label>
+                                <input type="text" id="checkout-lastname" placeholder="Dupont" required>
+                            </div>
+                            <div class="checkout-field">
+                                <label for="checkout-firstname">Prénom *</label>
+                                <input type="text" id="checkout-firstname" placeholder="Thomas" required>
+                            </div>
+                        </div>
+                        <div class="checkout-field">
+                            <label for="checkout-phone">Téléphone *</label>
+                            <input type="tel" id="checkout-phone" placeholder="06 12 34 56 78" required>
+                        </div>
+                        <div class="checkout-field">
+                            <label for="checkout-email">Email</label>
+                            <input type="email" id="checkout-email" placeholder="thomas@email.com">
+                        </div>
+
+                        <h3 class="checkout-section-title">📍 Retrait de la commande</h3>
+                        <div class="checkout-field">
+                            <label for="checkout-location">Lieu de retrait *</label>
+                            <select id="checkout-location" required>
+                                <option value="">— Choisir un emplacement —</option>
+                                <option value="Campus UGA - 621 Av. Centrale">Campus UGA - 621 Av. Centrale (38400)</option>
+                                <option value="Téléphérique de Grenoble">Téléphérique de Grenoble (Quai Stéphane Jay)</option>
+                                <option value="35 rue Aristide Bergès">35 rue Aristide Bergès, Saint-Martin-d'Hères</option>
+                            </select>
+                        </div>
+                        <div class="checkout-field">
+                            <label for="checkout-time">Heure de retrait souhaitée *</label>
+                            <input type="time" id="checkout-time" required>
+                        </div>
+
+                        <h3 class="checkout-section-title">✍️ Remarques</h3>
+                        <div class="checkout-field">
+                            <label for="checkout-notes">Demandes spéciales / Allergies</label>
+                            <textarea id="checkout-notes" rows="3" placeholder="Ex : Sans oignons, allergie au gluten..."></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="cart-footer">
+                    <div class="cart-total">Total : <span id="checkout-total-price">0.00</span> €</div>
+                    <div class="payment-buttons">
+                        <button class="btn-pay btn-cb" onclick="processPayment('CB')">💳 Payer par CB</button>
+                        <button class="btn-pay btn-paypal" onclick="processPayment('PayPal')"
+                            style="display: flex; align-items: center; justify-content: center; gap: 10px;">
+                            Payer avec <img src="assets/PayPal_Logo2014.svg.png" alt="PayPal" style="height: 24px;">
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VUE 3 : Succès / Reçu -->
+            <div id="cart-view-success" class="cart-view-success" style="display:none; text-align:center; padding: 20px;">
+                <h3 style="color: var(--primary-red); font-size: 2rem; margin-bottom: 10px;">✅ Commande confirmée !</h3>
+                <p style="font-size: 1.2rem; margin-bottom: 20px;">Merci <span id="success-name"></span> !</p>
+                <div style="background: var(--bg-cream); border: 2px dashed var(--black); padding: 20px; border-radius: 10px; margin-bottom: 20px; text-align: left;">
+                    <h4 style="border-bottom: 1px solid #ccc; padding-bottom: 10px; margin-bottom: 10px;">📋 Votre reçu</h4>
+                    <pre id="success-summary" style="font-family: monospace; white-space: pre-wrap; font-size: 1rem; margin: 0;"></pre>
+                    <div style="border-top: 1px solid #ccc; margin-top: 10px; padding-top: 10px; font-weight: bold; font-size: 1.2rem;">
+                        Total : <span id="success-total"></span> €
+                    </div>
+                    <div style="margin-top: 15px; font-size: 0.95rem;">
+                        <strong>📍 Retrait :</strong> <span id="success-location"></span> à <span id="success-time"></span><br>
+                        <strong>📞 Tél :</strong> <span id="success-phone"></span>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                    <button class="btn-primary" onclick="window.print()">🖨️ Imprimer le reçu</button>
+                    <button class="btn-back-to-cart" onclick="closeSuccessView()" style="margin: 0;">Fermer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOUTON RETOUR EN HAUT -->
+    <button id="btn-back-to-top" class="btn-back-to-top" aria-label="Retour en haut">
+        ↑
+    </button>
+
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
