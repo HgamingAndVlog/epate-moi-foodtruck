@@ -870,6 +870,32 @@ footer p {
   display: inline-block;
 }
 
+.mentions-legales {
+  max-width: 500px;
+  margin: 30px auto 0;
+  text-align: left;
+  font-size: 0.85rem;
+  color: #ccc;
+}
+
+.mentions-legales summary {
+  cursor: pointer;
+  text-align: center;
+  color: var(--white);
+  font-weight: bold;
+}
+
+.mentions-legales ul {
+  list-style: none;
+  margin-top: 15px;
+  padding: 0;
+  line-height: 1.6;
+}
+
+.mentions-legales a {
+  color: var(--white);
+}
+
 .order-form {
   max-width: 600px;
   margin: 0 auto 40px;
